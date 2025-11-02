@@ -1,0 +1,55 @@
+2025-11-01 23:03:15,863 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.5:5000
+2025-11-01 23:03:15,864 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-01 23:03:15,887 - INFO -  * Restarting with watchdog (windowsapi)
+2025-11-01 23:03:16,347 - WARNING -  * Debugger is active!
+2025-11-01 23:03:16,351 - INFO -  * Debugger PIN: 385-177-748
+2025-11-01 23:04:05,917 - INFO - 127.0.0.1 - - [01/Nov/2025 23:04:05] "[32mGET / HTTP/1.1[0m" 302 -
+2025-11-01 23:04:06,150 - INFO - 127.0.0.1 - - [01/Nov/2025 23:04:06] "GET /login HTTP/1.1" 200 -
+2025-11-01 23:14:39,506 - INFO - 127.0.0.1 - - [01/Nov/2025 23:14:39] "GET /register HTTP/1.1" 200 -
+2025-11-01 23:14:44,842 - INFO -  * Detected change in 'C:\\Users\\INDUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\logging\\__init__.py', reloading
+2025-11-01 23:14:45,420 - INFO -  * Restarting with watchdog (windowsapi)
+2025-11-01 23:14:46,067 - WARNING -  * Debugger is active!
+2025-11-01 23:14:46,072 - INFO -  * Debugger PIN: 385-177-748
+2025-11-01 23:19:09,331 - INFO - User 1: USER_REGISTERED - New user registered: testuser@gmail.com - IP: 127.0.0.1
+2025-11-01 23:19:09,333 - INFO - 127.0.0.1 - - [01/Nov/2025 23:19:09] "[32mPOST /register HTTP/1.1[0m" 302 -
+2025-11-01 23:19:09,356 - INFO - 127.0.0.1 - - [01/Nov/2025 23:19:09] "GET /login HTTP/1.1" 200 -
+2025-11-01 23:19:36,205 - INFO - User 1: LOGIN_SUCCESS - User logged in successfully - IP: 127.0.0.1
+2025-11-01 23:19:36,206 - INFO - 127.0.0.1 - - [01/Nov/2025 23:19:36] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-11-01 23:19:36,353 - INFO - User 1: DASHBOARD_ACCESS - User accessed dashboard - IP: 127.0.0.1
+2025-11-01 23:19:36,360 - INFO - 127.0.0.1 - - [01/Nov/2025 23:19:36] "GET /dashboard HTTP/1.1" 200 -
+2025-11-01 23:20:05,947 - INFO - 127.0.0.1 - - [01/Nov/2025 23:20:05] "GET /profile HTTP/1.1" 200 -
+2025-11-01 23:20:25,222 - INFO - User 1: PROFILE_UPDATED - User profile updated - IP: 127.0.0.1
+2025-11-01 23:20:25,226 - INFO - 127.0.0.1 - - [01/Nov/2025 23:20:25] "POST /profile HTTP/1.1" 200 -
+2025-11-01 23:20:50,624 - INFO - User 1: DASHBOARD_ACCESS - User accessed dashboard - IP: 127.0.0.1
+2025-11-01 23:20:50,627 - INFO - 127.0.0.1 - - [01/Nov/2025 23:20:50] "GET /dashboard HTTP/1.1" 200 -
+2025-11-01 23:21:03,454 - INFO - User 1: ANALYTICS_ACCESSED - User viewed analytics - IP: 127.0.0.1
+2025-11-01 23:21:03,460 - INFO - 127.0.0.1 - - [01/Nov/2025 23:21:03] "GET /analytics HTTP/1.1" 200 -
+2025-11-01 23:21:08,613 - INFO - 127.0.0.1 - - [01/Nov/2025 23:21:08] "GET /investments HTTP/1.1" 200 -
+2025-11-01 23:21:15,284 - INFO - 127.0.0.1 - - [01/Nov/2025 23:21:15] "GET /upload HTTP/1.1" 200 -
+2025-11-01 23:21:17,421 - INFO - User 1: AUDIT_ACCESSED - User viewed activity logs - IP: 127.0.0.1
+2025-11-01 23:21:17,438 - INFO - 127.0.0.1 - - [01/Nov/2025 23:21:17] "GET /audit HTTP/1.1" 200 -
+2025-11-01 23:21:23,013 - INFO - 127.0.0.1 - - [01/Nov/2025 23:21:23] "GET /profile HTTP/1.1" 200 -
+2025-11-01 23:22:03,170 - INFO - 127.0.0.1 - - [01/Nov/2025 23:22:03] "GET /transaction HTTP/1.1" 200 -
+2025-11-01 23:22:05,746 - INFO - 127.0.0.1 - - [01/Nov/2025 23:22:05] "GET /investments HTTP/1.1" 200 -
+2025-11-01 23:25:00,149 - INFO - 127.0.0.1 - - [01/Nov/2025 23:25:00] "POST /investments HTTP/1.1" 200 -
+2025-11-01 23:25:24,654 - INFO - User 1: LOGOUT - User logged out - IP: 127.0.0.1
+2025-11-01 23:25:24,655 - INFO - 127.0.0.1 - - [01/Nov/2025 23:25:24] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-01 23:25:24,763 - INFO - 127.0.0.1 - - [01/Nov/2025 23:25:24] "GET /login HTTP/1.1" 200 -
+2025-11-01 23:26:37,803 - INFO - User 1: LOGIN_FAILED - Failed login attempt 1 - IP: 127.0.0.1
+2025-11-01 23:26:37,804 - INFO - 127.0.0.1 - - [01/Nov/2025 23:26:37] "POST /login HTTP/1.1" 200 -
+2025-11-01 23:26:47,356 - INFO - User 1: LOGIN_FAILED - Failed login attempt 2 - IP: 127.0.0.1
+2025-11-01 23:26:47,356 - INFO - 127.0.0.1 - - [01/Nov/2025 23:26:47] "POST /login HTTP/1.1" 200 -
+2025-11-01 23:27:20,606 - INFO - User 1: LOGIN_FAILED - Failed login attempt 3 - IP: 127.0.0.1
+2025-11-01 23:27:20,606 - INFO - 127.0.0.1 - - [01/Nov/2025 23:27:20] "POST /login HTTP/1.1" 200 -
+2025-11-01 23:27:26,588 - INFO - User 1: LOGIN_FAILED - Failed login attempt 4 - IP: 127.0.0.1
+2025-11-01 23:27:26,588 - INFO - 127.0.0.1 - - [01/Nov/2025 23:27:26] "POST /login HTTP/1.1" 200 -
+2025-11-01 23:27:33,094 - INFO - User 1: LOGIN_FAILED - Failed login attempt 5 - IP: 127.0.0.1
+2025-11-01 23:27:33,094 - INFO - 127.0.0.1 - - [01/Nov/2025 23:27:33] "POST /login HTTP/1.1" 200 -
+2025-11-01 23:28:41,741 - INFO -  * Detected change in 'C:\\Users\\INDUS\\Desktop\\Assignment_2_Ahmad_Saleh\\FinTechApp.py', reloading
+2025-11-01 23:28:41,743 - INFO -  * Detected change in 'C:\\Users\\INDUS\\Desktop\\Assignment_2_Ahmad_Saleh\\FinTechApp.py', reloading
+2025-11-01 23:28:42,410 - INFO -  * Restarting with watchdog (windowsapi)
+2025-11-01 23:28:43,022 - WARNING -  * Debugger is active!
+2025-11-01 23:28:43,026 - INFO -  * Debugger PIN: 385-177-748

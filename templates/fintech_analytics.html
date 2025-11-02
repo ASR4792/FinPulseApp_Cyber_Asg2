@@ -1,0 +1,77 @@
+{% extends "fintech_base.html" %}
+{% block title %}Analytics - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        Financial Analytics
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">Deep insights into your financial health</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">${{ "%.2f"|format(analytics.current_balance) }}</div>
+        <div class="stat-label">Current Balance</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">{{ analytics.portfolio_growth }}%</div>
+        <div class="stat-label">Portfolio Growth</div>
+        <div class="stat-change up">
+            <i class="fas fa-arrow-up"></i> YTD
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">{{ analytics.risk_score }}/10</div>
+        <div class="stat-label">Risk Score</div>
+        <div class="stat-change {{ 'up' if analytics.risk_score < 5 else 'down' }}">
+            <i class="fas fa-shield-alt"></i> {{ 'Low Risk' if analytics.risk_score < 5 else 'Moderate Risk' }}
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">{{ analytics.diversification }}%</div>
+        <div class="stat-label">Diversification</div>
+        <div class="stat-change up">
+            <i class="fas fa-chart-pie"></i> Well Balanced
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-chart-bar"></i>
+            Transaction Analytics
+        </h2>
+    </div>
+    
+    {% if analytics.transaction_stats %}
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction Type</th>
+                <th>Count</th>
+                <th>Total Amount</th>
+                <th>Average Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stat in analytics.transaction_stats %}
+            <tr>
+                <td>
+                    <span class="badge badge-info">{{ stat[0].title() }}</span>
+                </td>
+                <td>{{ stat[1] }}</td>
+                <td>${{ "%.2f"|format(stat[2]) }}</td>
+                <td>${{ "%.2f"|format(stat[3]) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align: center; padding: 2rem; color: var(--text-muted);">No transaction data available for analysis.</p>
+    {% endif %}
+</div>
+{% endblock %}

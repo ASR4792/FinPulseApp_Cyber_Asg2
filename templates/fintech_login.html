@@ -1,0 +1,47 @@
+{% extends "fintech_base.html" %}
+{% block title %}Login - FinPulse{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fas fa-heartbeat"></i>
+           
+            </div>
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Continue your financial journey</p>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-input" required placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="login-password" name="password" class="form-input" required placeholder="Enter your password">
+                    <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password', this)">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-sign-in-alt"></i>
+                Sign In
+            </button>
+        </form>
+        
+        <div class="divider"></div>
+        
+        <p style="text-align: center; color: var(--text-secondary);">
+            New to FinPulse? 
+            <a href="{{ url_for('register') }}" style="color: var(--accent-primary); font-weight: 600; text-decoration: none;">
+                Create Account
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

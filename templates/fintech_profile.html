@@ -1,0 +1,69 @@
+{% extends "fintech_base.html" %}
+{% block title %}Profile - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        My Profile
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">Manage your account information</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">${{ "%.2f"|format(balance) }}</div>
+        <div class="stat-label">Account Balance</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">{{ account_number }}</div>
+        <div class="stat-label">Account Number</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-user-edit"></i>
+            Update Profile
+        </h2>
+    </div>
+    
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" value="{{ full_name or '' }}" class="form-input" maxlength="100">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" value="{{ email or '' }}" class="form-input" disabled style="opacity: 0.6;">
+                <small>Email cannot be changed</small>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" value="{{ phone or '' }}" class="form-input" placeholder="+1 (555) 123-4567">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-textarea" rows="3" maxlength="200">{{ address or '' }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">SSN (Encrypted)</label>
+            <input type="password" name="ssn" class="form-input" placeholder="Update SSN">
+            {% if ssn %}
+            <small style="color: var(--accent-success);">Current: {{ ssn }}</small>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Update Profile
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "fintech_base.html" %}
+{% block title %}Investments - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        Investment Platform
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">Grow your wealth with smart investments</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-chart-line"></i>
+            Make Investment
+        </h2>
+    </div>
+    
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="form-group">
+                <label class="form-label">Asset</label>
+                <select name="asset" class="form-select" required>
+                    <option value="">Select Asset</option>
+                    <option value="BTC">Bitcoin (BTC)</option>
+                    <option value="ETH">Ethereum (ETH)</option>
+                    <option value="AAPL">Apple Inc. (AAPL)</option>
+                    <option value="TSLA">Tesla Inc. (TSLA)</option>
+                    <option value="SPY">S&P 500 ETF (SPY)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Investment Type</label>
+                <select name="investment_type" class="form-select" required>
+                    <option value="">Select Type</option>
+                    <option value="buy">Buy</option>
+                    <option value="sell">Sell</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Amount ($)</label>
+                <input type="number" name="amount" class="form-input" step="0.01" min="1" required placeholder="0.00">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-chart-line"></i>
+            Execute Investment
+        </button>
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">$8,450</div>
+        <div class="stat-label">Investment Portfolio</div>
+        <div class="stat-change up">
+            <i class="fas fa-trending-up"></i> +15.2%
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Active Positions</div>
+        <div class="stat-change up">
+            <i class="fas fa-plus"></i> +2 this month
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">$1,240</div>
+        <div class="stat-label">Total Gains</div>
+        <div class="stat-change up">
+            <i class="fas fa-dollar-sign"></i> +$340 this week
+        </div>
+    </div>
+</div>
+{% endblock %}

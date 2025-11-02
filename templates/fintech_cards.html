@@ -1,0 +1,62 @@
+{% extends "fintech_base.html" %}
+{% block title %}Cards - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        My Cards
+    </h1>
+    <p style="color: var(--text-secondary);">Manage your FinPulse cards</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+    {% for card in cards %}
+    <div class="card" style="background: var(--bg-gradient); color: white; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -30px; left: -30px; width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+        
+        <div style="position: relative, z-index: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.2rem; font-weight: 600;">{{ card.name }}</h3>
+                <i class="fas fa-{{ 'credit-card' if card.type == 'Credit' else 'university' }}" style="font-size: 2rem; opacity: 0.7;"></i>
+            </div>
+            
+            <div style="font-family: monospace; font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 2px;">
+                {{ card.number }}
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">{{ card.type }} Card</div>
+                    <div style="font-size: 1.1rem; font-weight: 600;">
+                        {% if card.type == 'Credit' %}
+                            ${{ "%.2f"|format(card.balance) }} / ${{ "%.2f"|format(card.limit) }}
+                        {% else %}
+                            Available Balance
+                        {% endif %}
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">Status</div>
+                    <span class="badge badge-success">{{ card.status }}</span>
+                </div>
+                       </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="quick-actions">
+    <div class="quick-action" style="cursor: default;">
+        <i class="fas fa-plus-circle"></i>
+        <div class="quick-action-label">Request New Card</div>
+    </div>
+    <div class="quick-action" style="cursor: default;">
+        <i class="fas fa-lock"></i>
+        <div class="quick-action-label">Freeze Cards</div>
+    </div>
+    <div class="quick-action" style="cursor: default;">
+        <i class="fas fa-cog"></i>
+        <div class="quick-action-label">Card Settings</div>
+    </div>
+</div>
+{% endblock %}

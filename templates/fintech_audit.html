@@ -1,0 +1,208 @@
+{% extends "fintech_base.html" %}
+{% block title %}Activity Logs - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        Activity Logs
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">Track all your account activities and security events</p>
+</div>
+
+<!-- Activity Log Table -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-clipboard-list"></i>
+            Recent Activity
+        </h2>
+        <span style="background: var(--bg-gradient); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+            {{ logs|length if logs else 0 }} records
+        </span>
+    </div>
+    
+    {% if logs and logs|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table style="margin-top: 0;">
+            <thead>
+                <tr>
+                    <th style="padding: 1rem; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fas fa-tag"></i> ACTION
+                    </th>
+                    <th style="padding: 1rem; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fas fa-info-circle"></i> DETAILS
+                    </th>
+                    <th style="padding: 1rem; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fas fa-globe"></i> IP ADDRESS
+                    </th>
+                    <th style="padding: 1rem; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fas fa-clock"></i> TIMESTAMP
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr style="transition: all 0.2s ease;">
+                    <td style="padding: 1rem;">
+                        {% set action = log[0] if log|length > 0 else 'UNKNOWN' %}
+                        {% if 'LOGIN_SUCCESS' in action %}
+                            {% set badge_style = 'badge-success' %}
+                            {% set icon = 'fas fa-sign-in-alt' %}
+                        {% elif 'DASHBOARD_ACCESS' in action %}
+                            {% set badge_style = 'badge-info' %}
+                            {% set icon = 'fas fa-home' %}
+                        {% elif 'LOGOUT' in action %}
+                            {% set badge_style = 'badge-info' %}
+                            {% set icon = 'fas fa-sign-out-alt' %}
+                        {% elif 'AUDIT_ACCESSED' in action %}
+                            {% set badge_style = 'badge-info' %}
+                            {% set icon = 'fas fa-shield-alt' %}
+                        {% elif 'TRANSACTION' in action %}
+                            {% set badge_style = 'badge-warning' %}
+                            {% set icon = 'fas fa-exchange-alt' %}
+                        {% elif 'INVESTMENT' in action %}
+                            {% set badge_style = 'badge-warning' %}
+                            {% set icon = 'fas fa-chart-line' %}
+                        {% elif 'PROFILE' in action %}
+                            {% set badge_style = 'badge-info' %}
+                            {% set icon = 'fas fa-user-edit' %}
+                        {% elif 'FILE' in action %}
+                            {% set badge_style = 'badge-success' %}
+                            {% set icon = 'fas fa-upload' %}
+                        {% elif 'BLOCKED' in action or 'FAILED' in action %}
+                            {% set badge_style = 'badge-danger' %}
+                            {% set icon = 'fas fa-times-circle' %}
+                        {% else %}
+                            {% set badge_style = 'badge-info' %}
+                            {% set icon = 'fas fa-circle' %}
+                        {% endif %}
+                        
+                        <span class="badge {{ badge_style }}" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; font-size: 0.8rem;">
+                            <i class="{{ icon }}"></i>
+                            {{ action }}
+                        </span>
+                    </td>
+                    <td style="padding: 1rem; color: var(--text-primary);">
+                        {{ log[1] if log|length > 1 else 'No details' }}
+                    </td>
+                    <td style="padding: 1rem;">
+                        <code style="background: rgba(102, 126, 234, 0.1); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 6px; font-family: 'Inter', monospace; font-size: 0.85rem; font-weight: 600;">
+                            {{ log[2] if log|length > 2 else '127.0.0.1' }}
+                        </code>
+                    </td>
+                    <td style="padding: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <i class="fas fa-calendar-alt" style="margin-right: 0.5rem; color: var(--accent-primary);"></i>
+                        {{ log[3] if log|length > 3 else 'Unknown' }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Export Options -->
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--border-color); display: flex; gap: 1rem; justify-content: flex-end;">
+        <button class="btn btn-secondary" onclick="exportToCSV()">
+            <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+        <button class="btn btn-secondary" onclick="window.print()">
+            <i class="fas fa-print"></i> Print Report
+        </button>
+    </div>
+    
+    {% else %}
+    <div style="text-align: center; padding: 4rem 2rem;">
+        <i class="fas fa-inbox" style="font-size: 4rem; color: var(--text-muted); opacity: 0.5; margin-bottom: 1.5rem;"></i>
+        <h3 style="color: var(--text-secondary); margin-bottom: 0.75rem; font-size: 1.5rem;">No activities found</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+            Start using FinPulse to see your activity logs here
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            <i class="fas fa-home"></i> Go to Dashboard
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    table tbody tr:hover {
+        background: rgba(102, 126, 234, 0.05);
+        transform: translateX(5px);
+    }
+    
+    @media print {
+        .btn, .card-header { display: none !important; }
+        body { background: white !important; color: black !important; }
+        .card { border: 1px solid #ccc !important; background: white !important; box-shadow: none !important; }
+    }
+    
+    @media (max-width: 768px) {
+        table {
+            font-size: 0.8rem;
+        }
+        
+        table th, table td {
+            padding: 0.5rem;
+        }
+        
+        .badge {
+            font-size: 0.7rem !important;
+            padding: 0.4rem 0.6rem !important;
+        }
+    }
+</style>
+
+<script>
+    function exportToCSV() {
+        const table = document.querySelector('table');
+        if (!table) {
+            alert('No data to export');
+            return;
+        }
+        
+        let csv = [];
+        const rows = table.querySelectorAll('tr');
+        
+        for (let i = 0; i < rows.length; i++) {
+            const row = [], cols = rows[i].querySelectorAll('td, th');
+            for (let j = 0; j < cols.length; j++) {
+                let text = cols[j].innerText.replace(/"/g, '""');
+                // Remove icon text and extra whitespace
+                text = text.replace(/[-]/g, '').trim();
+                row.push('"' + text + '"');
+            }
+            csv.push(row.join(','));
+        }
+        
+        const csvFile = new Blob([csv.join('\n')], { type: 'text/csv' });
+        const downloadLink = document.createElement('a');
+        downloadLink.download = 'finpulse_activity_logs_' + new Date().toISOString().split('T')[0] + '.csv';
+        downloadLink.href = window.URL.createObjectURL(csvFile);
+        downloadLink.style.display = 'none';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+    }
+    
+    // Add page load animation
+    document.addEventListener('DOMContentLoaded', function() {
+        const table = document.querySelector('table');
+        if (table) {
+            const rows = table.querySelectorAll('tbody tr');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    row.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        }
+    });
+    
+    // Auto-refresh every 30 seconds
+    setTimeout(() => {
+        window.location.reload();
+    }, 30000);
+</script>
+{% endblock %}

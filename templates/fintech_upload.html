@@ -1,0 +1,282 @@
+{% extends "fintech_base.html" %}
+{% block title %}Upload Files - FinPulse{% endblock %}
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; background: var(--bg-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem;">
+        Secure File Upload
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.1rem;">Upload your documents safely with enterprise-grade security</p>
+</div>
+
+<!-- Security Notice -->
+<div class="card" style="background: linear-gradient(135deg, rgba(245, 101, 101, 0.1) 0%, rgba(245, 101, 101, 0.05) 100%); border-left: 4px solid var(--accent-danger); margin-bottom: 2rem;">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+        <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--accent-danger);"></i>
+        <div>
+            <h3 style="color: var(--accent-danger); margin-bottom: 0.5rem; font-weight: 700;">
+                <i class="fas fa-exclamation-triangle"></i> Security Protection Active
+            </h3>
+            <p style="color: var(--text-primary); margin: 0; line-height: 1.6;">
+                For your protection, executable files (.exe, .bat, .com, .scr, .msi, etc.) and compressed archives are blocked. 
+                Only safe document formats (PDF, JPG, PNG, JPEG) are permitted. All uploads are scanned for malicious content.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Form -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-cloud-upload-alt"></i>
+            Document Upload
+        </h2>
+    </div>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label class="form-label">
+                <i class="fas fa-file-upload"></i> Select Document
+            </label>
+            <input type="file" name="file" class="form-input" 
+                   accept=".pdf,.jpg,.jpeg,.png" 
+                   required
+                   onchange="showFileInfo(this)"
+                   style="padding: 1.5rem; border: 3px dashed var(--border-color); text-align: center; cursor: pointer;">
+            <small style="color: var(--text-muted); margin-top: 0.75rem; display: block;">
+                <i class="fas fa-info-circle"></i> 
+                Supported formats: PDF, JPG, JPEG, PNG | Maximum size: 16MB
+            </small>
+        </div>
+        
+        <!-- File Info Display -->
+        <div id="fileInfo" style="display: none; background: rgba(102, 126, 234, 0.1); 
+                                   padding: 1.5rem; border-radius: var(--radius); margin: 1.5rem 0;
+                                   border-left: 4px solid var(--accent-primary);">
+            <h4 style="color: var(--accent-primary); margin-bottom: 1rem; font-weight: 600;">
+                <i class="fas fa-file-alt"></i> File Information
+            </h4>
+            <div id="fileDetails"></div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="uploadBtn" disabled>
+            <i class="fas fa-shield-check"></i> Upload Securely
+        </button>
+    </form>
+</div>
+
+<!-- File Type Information -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <i class="fas fa-info-circle"></i>
+            Supported File Types
+        </h2>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+        <div class="file-type-card">
+            <i class="fas fa-file-pdf" style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">PDF Documents</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Portable Document Format files</p>
+        </div>
+        
+        <div class="file-type-card">
+            <i class="fas fa-file-image" style="font-size: 2.5rem; color: #3498db; margin-bottom: 1rem;"></i>
+            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Images</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">JPG, JPEG, PNG formats</p>
+        </div>
+        
+        <div class="file-type-card">
+            <i class="fas fa-shield-check" style="font-size: 2.5rem; color: var(--accent-success); margin-bottom: 1rem;"></i>
+            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Secure Upload</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">All files are virus scanned</p>
+        </div>
+        
+        <div class="file-type-card">
+            <i class="fas fa-lock" style="font-size: 2.5rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Encrypted Storage</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Files stored with AES-256 encryption</p>
+        </div>
+    </div>
+</div>
+
+<!-- Blocked Files Warning -->
+<div class="card" style="background: linear-gradient(135deg, rgba(237, 137, 54, 0.1) 0%, rgba(237, 137, 54, 0.05) 100%); border-left: 4px solid var(--accent-warning);">
+    <div class="card-header">
+        <h2 class="card-title" style="color: var(--accent-warning);">
+            <i class="fas fa-ban"></i>
+            Blocked File Types (Security Protection)
+        </h2>
+    </div>
+    <p style="color: var(--text-primary); margin-bottom: 1.5rem; line-height: 1.6;">
+        The following file types are blocked to protect against malware and security threats:
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <span class="blocked-badge">.exe</span>
+        <span class="blocked-badge">.bat</span>
+        <span class="blocked-badge">.com</span>
+        <span class="blocked-badge">.scr</span>
+        <span class="blocked-badge">.pif</span>
+        <span class="blocked-badge">.msi</span>
+        <span class="blocked-badge">.jar</span>
+        <span class="blocked-badge">.js</span>
+        <span class="blocked-badge">.vbs</span>
+        <span class="blocked-badge">.ps1</span>
+        <span class="blocked-badge">.sh</span>
+        <span class="blocked-badge">.cmd</span>
+        <span class="blocked-badge">.app</span>
+        <span class="blocked-badge">.deb</span>
+        <span class="blocked-badge">.dmg</span>
+        <span class="blocked-badge">.pkg</span>
+        <span class="blocked-badge">.rpm</span>
+    </div>
+</div>
+
+<style>
+    .file-type-card {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .file-type-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-gradient);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .file-type-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--accent-primary);
+    }
+    
+    .file-type-card:hover::before {
+        opacity: 0.1;
+    }
+    
+    .file-type-card h4,
+    .file-type-card p,
+    .file-type-card i {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .blocked-badge {
+        background: rgba(245, 101, 101, 0.15);
+        color: var(--accent-danger);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        font-family: 'Inter', monospace;
+        border: 1px solid rgba(245, 101, 101, 0.3);
+    }
+    
+    .form-input[type="file"] {
+        transition: all 0.3s ease;
+    }
+    
+    .form-input[type="file"]:hover {
+        border-color: var(--accent-primary);
+        background: rgba(102, 126, 234, 0.05);
+    }
+</style>
+
+<script>
+    function showFileInfo(input) {
+        const fileInfo = document.getElementById('fileInfo');
+        const fileDetails = document.getElementById('fileDetails');
+        const uploadBtn = document.getElementById('uploadBtn');
+        
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            const fileName = file.name;
+            const fileSize = (file.size / (1024 * 1024)).toFixed(2); // Convert to MB
+            const fileType = file.type || 'Unknown';
+            const fileExtension = fileName.split('.').pop().toLowerCase();
+            
+            // Check if file type is allowed
+            const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
+            const blockedExtensions = ['exe', 'bat', 'com', 'scr', 'pif', 'msi', 'jar', 'js', 'vbs', 'ps1', 'sh', 'cmd', 'app', 'deb', 'dmg', 'pkg', 'rpm'];
+            
+            let statusIcon = '';
+            let statusColor = '';
+            let statusText = '';
+            let allowUpload = true;
+            
+            if (blockedExtensions.includes(fileExtension)) {
+                statusIcon = 'fas fa-times-circle';
+                statusColor = 'var(--accent-danger)';
+                statusText = 'BLOCKED - Security Risk';
+                allowUpload = false;
+            } else if (allowedExtensions.includes(fileExtension)) {
+                statusIcon = 'fas fa-check-circle';
+                statusColor = 'var(--accent-success)';
+                statusText = 'ALLOWED - Safe File Type';
+            } else {
+                statusIcon = 'fas fa-exclamation-circle';
+                statusColor = 'var(--accent-warning)';
+                statusText = 'UNKNOWN TYPE - Not Permitted';
+                allowUpload = false;
+            }
+            
+            // Check file size
+            if (file.size > 16 * 1024 * 1024) { // 16MB
+                statusIcon = 'fas fa-times-circle';
+                statusColor = 'var(--accent-danger)';
+                statusText = 'TOO LARGE (Max 16MB)';
+                allowUpload = false;
+            }
+            
+            fileDetails.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <strong style="color: var(--accent-primary);">File Name:</strong><br>
+                        <span style="word-break: break-all; color: var(--text-primary);">${fileName}</span>
+                    </div>
+                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <strong style="color: var(--accent-primary);">File Size:</strong><br>
+                        <span style="color: var(--text-primary);">${fileSize} MB</span>
+                    </div>
+                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <strong style="color: var(--accent-primary);">File Type:</strong><br>
+                        <span style="color: var(--text-primary);">${fileType}</span>
+                    </div>
+                    <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border-color);">
+                        <strong style="color: var(--accent-primary);">Security Status:</strong><br>
+                        <span style="color: ${statusColor}; font-weight: 600;">
+                            <i class="${statusIcon}"></i> ${statusText}
+                        </span>
+                    </div>
+                </div>
+            `;
+            
+            fileInfo.style.display = 'block';
+            uploadBtn.disabled = !allowUpload;
+            
+            if (allowUpload) {
+                uploadBtn.style.opacity = '1';
+                uploadBtn.style.cursor = 'pointer';
+                uploadBtn.innerHTML = '<i class="fas fa-shield-check"></i> Upload Securely';
+            } else {
+                uploadBtn.style.opacity = '0.6';
+                uploadBtn.style.cursor = 'not-allowed';
+                uploadBtn.innerHTML = '<i class="fas fa-ban"></i> Upload Blocked';
+            }
+        }
+    }
+</script>
+{% endblock %}
